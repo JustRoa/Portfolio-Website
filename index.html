@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <style>
+      :root {
+        --light-pink: #dba5ff;
+        --lighter-pink: #c69bf4;
+        --lavender: #bc9cdf;
+        --darker-purple: #9566c8;
+        --purple: #884af3;
+        --indigo: #6860f8;
+        --dark-indigo: #6a67ac;
+        --darker-indigo: #3c2a68;
+        --gray: #323232;
+        --darker-gray: #191919;
+      }
+
+      * {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      a:link,
+      a:visited,
+      a:hover,
+      a:active {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .white-text {
+        color: #ffffff;
+      }
+
+      .text-opaque {
+        opacity: 25%;
+      }
+
+      .light-pink-text {
+        color: var(--light-pink);
+      }
+
+      .purple-text {
+        color: var(--purple);
+      }
+
+      .lavender-text {
+        color: var(--lavender);
+      }
+
+      .darker-purple-text {
+        color: var(--darker-purple);
+      }
+
+      .dark-indigo-text {
+        color: var(--dark-indigo);
+      }
+
+      .big-text {
+        font-size: 48px;
+      }
+
+      .semi-bold-text {
+        font-weight: 600;
+      }
+
+      .medium-text {
+        font-size: 24px;
+      }
+
+      ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        list-style: none;
+      }
+
+      .italic-light-text {
+        font-weight: 300;
+        font-style: italic;
+      }
+
+      .light-text {
+        font-weight: 300;
+      }
+
+      .box {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .nav-container {
+        display: flex;
+        align-items: center;
+        padding: 0px 24px 0px 48px;
+        gap: 24px;
+        background-color: rgba(55, 55, 55, 0.4);
+      }
+
+      .nav-item-container {
+        display: flex;
+      }
+
+      .nav-padding {
+        display: flex;
+        align-items: center;
+        color: #ffffff;
+        background-color: var(--gray);
+        padding: 0px 20px;
+        height: 54px;
+        border-bottom: 2px solid var(--light-pink);
+        transition-property: background-color, border-bottom, transform;
+        transition-duration: 200ms;
+        transition-timing-function: ease-out;
+      }
+
+      .nav-padding:hover {
+        background-color: var(--darker-gray);
+        border-bottom: 2px solid #ffffff;
+        transform: translateY(12px);
+      }
+
+      .header-container {
+        position: sticky;
+        top: 0px;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .about-container {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+      }
+
+      .about-text-container {
+        font-size: 24px;
+      }
+
+      .experience-items-container {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .experience-box-container {
+        display: flex;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.1) 48%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        flex-direction: column;
+        padding: 12px 24px 24px 24px;
+        transition-property: scale;
+        transition-duration: 200ms;
+        transition-timing-function: ease-out;
+      }
+
+      .experience-box-container:hover {
+        scale: 1.03;
+        opacity: 1 !important;
+      }
+
+      .experience-title-container {
+        display: flex;
+        color: var(--indigo);
+      }
+
+      .experience-date-container {
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .pfp-size {
+        width: 300px;
+        height: 320px;
+        object-fit: contain;
+      }
+
+      .icon-size {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+      }
+
+      .home-container {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .experience-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+      }
+
+      .starimage {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+      }
+
+      .username-container {
+        display: flex;
+        height: 100px;
+        clip-path: path("M323 0H0V100H323L357 66.5L323 0Z");
+      }
+
+      .username-item-container {
+        display: flex;
+        padding: 0px 24px;
+        gap: 24px;
+        background-color: rgba(55, 55, 55, 0.4);
+      }
+
+      .barcenter {
+        width: 130px;
+        height: 18px;
+        object-fit: contain;
+      }
+
+      .bar-container {
+        display: flex;
+        flex-direction: column;
+        max-width: 450px;
+        width: 100%;
+        gap: 24px;
+      }
+
+      .section-container {
+        display: flex;
+        gap: 24px;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      body {
+        color: #ffffff;
+        background-color: black;
+      }
+
+      .body-container {
+        display: flex;
+        padding: 48px 0px 72px 0px;
+        justify-content: center;
+      }
+
+      .experience-box-container {
+        opacity: 1;
+        transition-property: opacity, scale;
+        transition-duration: 200ms;
+        transition-timing-function: ease-out;
+      }
+
+      /* Experience List Hover effect */
+      .experience-list:has(.experience-box-container:hover)
+        .experience-box-container:not(:hover) {
+        opacity: 0.5;
+      }
+
+      .background-image {
+        object-fit: cover;
+        z-index: -999;
+        filter: blur(20px);
+        opacity: 40%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 1400px;
+        width: 100%;
+      }
+
+      .main-container {
+        display: flex;
+        flex-direction: column;
+        gap: 72px;
+        width: 1100px;
+      }
+
+      .contact-container {
+        display: flex;
+        gap: 12px;
+      }
+
+      .button-item-container {
+        display: flex;
+        font-size: 20px;
+        color: black;
+        padding: 0px 18px;
+        justify-content: center;
+        align-items: center;
+        height: 48px;
+        background-color: var(--lighter-pink);
+      }
+
+      .button-item-containerv2 {
+        display: flex;
+        gap: 8px;
+        font-size: 16px;
+        padding: 0px 12px;
+        justify-content: center;
+        align-items: center;
+        height: 36px;
+        background-color: var(--darker-indigo);
+      }
+
+      .button-item-containerv3 {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        align-items: center;
+        height: 100px;
+      }
+
+      .button-item-containerv4 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100px;
+      }
+
+      .mobile-button-item-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--indigo);
+        gap: 10px;
+        padding: 8px 12px;
+      }
+
+      /* Navigation Bar Background Blur */
+      .header-backdrop {
+        backdrop-filter: blur(2px);
+      }
+
+      /* Navigation Bar Edge Background Blur Position Fix */
+      .header-background {
+        clip-path: path("M34 0L0 33.5L34 100H685V0H34Z");
+      }
+
+      /* Hero Button */
+      .hero-btn {
+        transition-property: filter;
+        transition-duration: 200ms;
+      }
+
+      .hero-btn:hover {
+        filter: brightness(115%);
+      }
+
+      /* Contact Button */
+      .contact-btn {
+        transition-property: filter;
+        transition-duration: 200ms;
+      }
+
+      .contact-btn:hover {
+        filter: brightness(130%);
+      }
+
+      .button-container {
+        display: flex;
+        width: min-content;
+        white-space: nowrap;
+      }
+
+      /* Button Edge Size Adjustment */
+      .arrow-size {
+        height: 48px;
+        width: 15.5px;
+      }
+
+      .arrow-sizev2 {
+        height: 36px;
+        width: 12px;
+      }
+
+      .arrow-sizev3 {
+        width: 37px;
+        height: 100px;
+      }
+
+      /* Mobile CSS */
+      .mobile-arrow-size {
+        height: 50px;
+      }
+
+      #Burger-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        right: 30px;
+        top: 35px;
+        width: 42px;
+        height: 42px;
+        rotate: 45deg;
+        font-size: 27.35px;
+      }
+
+      #exit-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 42px;
+        height: 42px;
+        rotate: 45deg;
+        font-size: 27.35px;
+      }
+
+      .menuSection {
+        display: flex;
+        flex-direction: column;
+        background-color: #222222;
+        width: 400px;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        padding: 10px 10px;
+        gap: 10px;
+        z-index: 999;
+        border-left: 4px solid var(--lavender);
+        animation-duration: 0.4s;
+        animation-name: menuSlide;
+        animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+      }
+
+      .invisible {
+        display: none;
+      }
+
+      .menu-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 24px 24px;
+      }
+
+      .mobile-nav-container {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .mobile-nav-padding {
+        display: flex;
+        height: 100px;
+        align-items: center;
+      }
+
+      .mobile-nav-padding:hover {
+        filter: brightness(115%);
+      }
+
+      .mobile-only {
+        display: none !important;
+      }
+
+      .desktop-only {
+        display: flex;
+      }
+
+      /* Burger menu Slide Transition */
+      @keyframes menuSlide {
+        from {
+          translate: 100% 0;
+        }
+
+        to {
+          translate: 0 0;
+        }
+      }
+      /* Mobile Breakpoint */
+      @media (max-width: 768px) {
+        .home-container {
+          flex-direction: column-reverse;
+          align-items: center;
+          text-align: center;
+        }
+
+        .bar-container {
+          align-items: center;
+        }
+
+        .mobile-only {
+          display: flex !important;
+        }
+
+        .desktop-only {
+          display: none;
+        }
+
+        .about-container {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .about-text-container {
+          font-size: 20px;
+        }
+
+        .experience-container {
+          display: flex;
+          padding: 0px 48px;
+        }
+
+        .experience-items-container {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .experience-box-container {
+          display: flex;
+          align-items: center;
+          text-align: center;
+        }
+
+        .experience-title-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .experience-date-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!--Burger Menu (Mobile)-->
+    <div class="menuSection invisible">
+      <div class="menu-item button-item-containerv3">
+        <h2 class="italic-light-text">menu</h2>
+        <button id="exit-btn" type="button" onclick="burger()">
+          <img src="exit-btn.png" class="icon-size" />
+        </button>
+      </div>
+      <div class="mobile-nav-container">
+        <a href="#" class="mobile-nav-padding medium-text" onclick="burger()"
+          ><img src="button-left-v4.png" class="mobile-arrow-size" />
+          <p class="mobile-button-item-container">Home</p>
+          <img src="button-right-v4.png" class="mobile-arrow-size"
+        /></a>
+        <a
+          href="#About-me"
+          class="mobile-nav-padding medium-text"
+          onclick="burger()"
+          ><img src="button-left-v4.png" class="mobile-arrow-size" />
+          <p class="mobile-button-item-container">Tentang</p>
+          <img src="button-right-v4.png" class="mobile-arrow-size"
+        /></a>
+        <a
+          href="#Experience"
+          class="mobile-nav-padding medium-text"
+          onclick="burger()"
+          ><img src="button-left-v4.png" class="mobile-arrow-size" />
+          <p class="mobile-button-item-container">Pengalaman</p>
+          <img src="button-right-v4.png" class="mobile-arrow-size"
+        /></a>
+        <a
+          href="#Contacts"
+          class="mobile-nav-padding menu-button medium-text"
+          onclick="burger()"
+          ><img src="button-left-v4.png" class="mobile-arrow-size" />
+          <p class="mobile-button-item-container">Kontak</p>
+          <img src="button-right-v4.png" class="mobile-arrow-size"
+        /></a>
+      </div>
+    </div>
+    <!--Desktop Navigation Bar-->
+    <header class="header-container">
+      <a href="#" class="username-container button-container header-backdrop">
+        <div
+          class="username-item-container button-item-containerv4 header-backdrop"
+        >
+          <img src="lagrange_star.png" class="starimage" />
+          <h1 class="big-text white-text italic-light-text">Justroa.</h1>
+        </div>
+        <svg
+          class="header-backdrop"
+          width="34"
+          height="100"
+          viewBox="0 0 34 100"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M0 0L34 66.5L0 100L0 0Z" fill="#373737" fill-opacity="0.4" />
+        </svg>
+      </a>
+      <div
+        class="button-container desktop-only header-backdrop header-background"
+      >
+        <svg
+          width="34"
+          height="100"
+          viewBox="0 0 34 100"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="header-backdrop"
+        >
+          <path
+            d="M34 100L0 33.5L34 0L34 100Z"
+            fill="#373737"
+            fill-opacity="0.4"
+          />
+        </svg>
+        <nav class="nav-container header-backdrop">
+          <div class="button-item-containerv3">
+            <a href="#" class="nav-padding">Home</a>
+            <a href="#About-me" class="nav-padding">Tentang</a>
+            <a href="#Experience" class="nav-padding">Pengalaman</a>
+            <a href="#Contacts" class="nav-padding">Kontak</a>
+          </div>
+        </nav>
+      </div>
+      <!-- bourgor button -->
+      <button
+        id="Burger-btn"
+        class="mobile-only"
+        type="button"
+        onClick="burger()"
+      >
+        <img src="burger-image.png" class="icon-size" />
+      </button>
+    </header>
+    <!-- background image -->
+    <img src="conflict.webp" class="background-image" />
+    <!-- main content of the website -->
+    <div class="body-container">
+      <div class="main-container">
+        <main class="home-container">
+          <div class="bar-container">
+            <div>
+              <!-- Hero section -->
+              <h1 class="big-text white-text italic-light-text">
+                Halo, Saya
+                <span class="purple-text">Justro</span>
+              </h1>
+              <p class="darker-purple-text medium-text">
+                Animator dan Builder sejak 2020
+              </p>
+            </div>
+            <img src="bar.png" class="barcenter" />
+            <p class="lavender-text medium-text">
+              Berusaha membangun kreativitas dan inovasi dalam kemampuan diri
+              sendiri
+            </p>
+            <a href="#Contacts" class="hero-btn button-container"
+              ><img src="button-left.png" class="arrow-size" />
+              <span class="button-item-container">Hubungi Saya</span>
+              <img src="button-right.png" class="arrow-size"
+            /></a>
+          </div>
+          <img src="lagrange_pfp.png" alt="profile image" class="pfp-size" />
+        </main>
+        <!-- Description section -->
+        <section id="About-me" class="section-container">
+          <div class="about-container">
+            <h3 class="semi-bold-text white-text medium-text">Tentang Saya</h3>
+            <img src="bar.png" class="barcenter" />
+            <p
+              class="light-pink-text light-text medium-text about-text-container"
+            >
+              Saya adalah seorang Builder yang memahami dengan pengalaman
+              mendesain 3D Model sejak 2020. Selain kemampuan kreativitas dalam
+              mengembang sebuah 3D Model, saya berpengalaman dalam proses
+              pembuatan animasi.
+            </p>
+          </div>
+        </section>
+        <!-- Experience section -->
+        <section id="Experience" class="section-container">
+          <div class="experience-container">
+            <h3 class="semi-bold-text white-text medium-text">Pengalaman</h3>
+            <img src="bar.png" class="barcenter" />
+            <ul class="experience-list">
+              <li>
+                <div class="experience-box-container">
+                  <div class="experience-items-container">
+                    <div class="experience-title-container">
+                      <h3>Digital Experience Builder</h3>
+                    </div>
+                    <div class="experience-date-container">
+                      <div>
+                        <p class="light-pink-text button-container">
+                          <img src="button-leftv2.png" class="arrow-sizev2" />
+                          <span class="button-item-containerv2"
+                            >2019 - Sekarang</span
+                          >
+                          <img src="button-rightv2.png" class="arrow-sizev2" />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="dark-indigo-text">
+                    Berpengalaman dalam Modelling, mendesain model untuk game
+                    selama lebih dari 5 tahun.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="experience-box-container">
+                  <div class="experience-items-container">
+                    <div class="experience-title-container">
+                      <h3>Animator</h3>
+                    </div>
+                    <div class="experience-date-container">
+                      <div>
+                        <p class="light-pink-text button-container">
+                          <img src="button-leftv2.png" class="arrow-sizev2" />
+                          <span class="button-item-containerv2">
+                            2023 - Sekarang</span
+                          >
+                          <img src="button-rightv2.png" class="arrow-sizev2" />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="dark-indigo-text">
+                    Mengembangkan aset animasi 3D untuk kebutuhan game dan video
+                    serta melakukan rigging
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="experience-box-container">
+                  <div class="experience-items-container">
+                    <div class="experience-title-container">
+                      <h3>Anggota Redux Development / Music Curator</h3>
+                    </div>
+                    <div class="experience-date-container">
+                      <div>
+                        <p class="light-pink-text button-container">
+                          <img src="button-leftv2.png" class="arrow-sizev2" />
+                          <span class="button-item-containerv2">
+                            2022 - 2024</span
+                          >
+                          <img src="button-rightv2.png" class="arrow-sizev2" />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="dark-indigo-text">
+                    Bertanggung jawab atas pemilihan musik yang tersedia dengan
+                    semua kebutuhan proyek dalam game.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- Contacts Section -->
+        <footer id="Contacts" class="section-container">
+          <h3>Tertarik bekerja sama?</h3>
+          <div class="contact-container">
+            <a
+              href="mailto:naufal.craft678@gmail.com"
+              class="white-text button-container contact-btn"
+              ><img src="button-leftv2.png" class="arrow-sizev2" />
+              <p>
+                <span class="button-item-containerv2"
+                  >Email <img src="gmail.png" class="icon-size"
+                /></span>
+              </p>
+              <img src="button-rightv2.png" class="arrow-sizev2"
+            /></a>
+            <a
+              href="https://github.com/JustRoa"
+              class="white-text button-container contact-btn"
+              target="_blank"
+              ><img src="button-leftv2.png" class="arrow-sizev2" />
+              <p>
+                <span class="button-item-containerv2"
+                  >Github <img src="github.png" class="icon-size"
+                /></span>
+              </p>
+              <img src="button-rightv2.png" class="arrow-sizev2"
+            /></a>
+            <a
+              href="https://www.roblox.com/users/1447012005/profile"
+              class="white-text button-container contact-btn"
+              target="_blank"
+              ><img src="button-leftv2.png" class="arrow-sizev2" />
+              <p>
+                <span class="button-item-containerv2"
+                  >Roblox <img src="roblox.png" class="icon-size" />
+                </span>
+              </p>
+              <img src="button-rightv2.png" class="arrow-sizev2"
+            /></a>
+          </div>
+          <p class="text-opaque">© 2025 Muhammad Naufal. All Rights Reserved</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+  <script defer>
+    console.log("Ty Tulza for helping out!! https://github.com/tulza");
+
+    const burgerMenu = document.querySelector(".menuSection");
+
+    function burger() {
+      burgerMenu.classList.toggle("invisible");
+    }
+
+    const openMangaDex = () => {
+      window.open("https://mangadex.org/", "_blank");
+    };
+
+    // let isMobile = false;
+
+    // const checkDisplay = () => {
+    //   if (window.innerWidth < 800 /*pixel*/) {
+    //     isMobile = true;
+    //   } else {
+    //     isMobile = false;
+    //   }
+    //   console.log(isMobile);
+    // };
+
+    // window.addEventListener("resize", checkDisplay);
+
+    // const xdd = () => {
+    //   document.body?.querySelectorAll("*").forEach((e) => {
+    //     e.remove();
+    //   });
+    // };
+
+    // window.addEventListener("load", xdd);
+
+    // console.log(headerNav.innerHTML);
+    // headerNav.innerHTML = "asdkjaslkfajf";
+
+    // function smt() {
+    //   alert("owo");
+    // }
+
+    // function togglemenu() {
+    //   classList.toggle("visible");
+    // }
+
+    // function test() {
+    //   const newBtn = document.createElement("button");
+    //   newBtn.innerHTML = "owo click me";
+
+    //   newBtn.classList.add("hero-btn");
+    //   newBtn.classList.add("button-container");
+    //   newBtn.classList.add("button-item-container");
+
+    //   newBtn.onclick = function () {
+    //     test();
+    //   };
+
+    //   document.body.insertBefore(newBtn, navContainer);
+    // }
+  </script>
+</html>
